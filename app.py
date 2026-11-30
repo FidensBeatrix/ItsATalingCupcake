@@ -870,6 +870,142 @@ GAME_HTML = r"""
 
 }
 
+/* Dynamic desktop fullscreen layout */
+#ks-root:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    background: #000;
+    overflow: hidden;
+}
+#ks-root:fullscreen #ks-wrap,
+#ks-root:fullscreen #game-area {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+}
+#ks-root:fullscreen #game-area {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 6px 10px 4px;
+}
+#ks-root:fullscreen #ks-header {
+    flex: 0 0 auto;
+    margin: 0 0 5px;
+}
+#ks-root:fullscreen #ks-title { font-size: clamp(20px, 2.1vh, 30px); }
+#ks-root:fullscreen #ks-status { font-size: clamp(12px, 1.45vh, 17px); margin-top: 2px; }
+#ks-root:fullscreen #ks-letters { font-size: clamp(14px, 1.8vh, 21px); margin: 2px 0 3px; }
+#ks-root:fullscreen #game-shell {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+#ks-root:fullscreen #game {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    margin: 0 auto;
+}
+#ks-root:fullscreen #controls {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    margin: 6px auto 0;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+#ks-root:fullscreen #controls button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 8px;
+}
+#ks-root:fullscreen #help {
+    flex: 0 0 auto;
+    margin: 4px 0 0;
+    line-height: 1.15;
+    font-size: clamp(9px, 1.15vh, 12px);
+}
+#ks-root:fullscreen #guess-panel {
+    position: fixed;
+    left: 50%;
+    bottom: 58px;
+    transform: translateX(-50%);
+    z-index: 10020;
+    width: min(620px, 92vw);
+    margin: 0;
+}
+
+/* Touch devices: keep the D-pad on the RIGHT side of the maze. */
+#ks-root.touch-ui #game-shell {
+    padding-right: 170px;
+    box-sizing: border-box;
+}
+#ks-root.touch-ui #mobile-controls {
+    display: block !important;
+    position: fixed;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 156px;
+    margin: 0;
+    z-index: 10010;
+}
+#ks-root.touch-ui .mobile-pad {
+    grid-template-columns: 50px 50px 50px;
+    grid-template-rows: 50px 50px 50px;
+    gap: 3px;
+}
+#ks-root.touch-ui .mobile-move {
+    min-width: 50px;
+    min-height: 50px;
+    padding: 0;
+    border-radius: 11px;
+    font-size: 27px;
+}
+
+/* In mobile fullscreen, keep the larger D-pad directly beside the maze. */
+#ks-root.touch-ui:fullscreen #game-shell {
+    padding-right: 170px;
+}
+#ks-root.touch-ui:fullscreen #mobile-controls {
+    right: 10px;
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+    #ks-root.touch-ui #mobile-controls {
+        right: 8px;
+        width: 132px;
+    }
+    #ks-root.touch-ui .mobile-pad {
+        grid-template-columns: 42px 42px 42px;
+        grid-template-rows: 42px 42px 42px;
+        gap: 3px;
+    }
+    #ks-root.touch-ui .mobile-move {
+        min-width: 42px;
+        min-height: 42px;
+        font-size: 23px;
+    }
+    #ks-root.touch-ui #game-shell {
+        padding-right: 142px;
+    }
+}
+
+
+#ks-root:fullscreen #word-progress { flex: 0 0 auto; margin: 0 auto 4px; gap: 6px 12px; }
+#ks-root:fullscreen #ks-status { color: #93c5fd; }
+#ks-root:fullscreen #guess-panel { box-sizing: border-box; max-height: 85vh; overflow-y: auto; }
+#ks-root.touch-ui #game-shell { position: relative; }
+#ks-root.touch-ui #mobile-controls { position: absolute; }
+#ks-root:not(.touch-ui) #mobile-controls { display: none; }
 </style>
 
 <div id="ks-wrap">
@@ -1023,6 +1159,14 @@ GAME_HTML = r"""
 
     <canvas id="game">
     </canvas>
+<div id="mobile-controls" aria-label="Touch movement controls">
+    <div class="mobile-pad">
+        <button class="mobile-move" id="move-up" type="button" aria-label="Move up">▲</button>
+        <button class="mobile-move" id="move-left" type="button" aria-label="Move left">◀</button>
+        <button class="mobile-move" id="move-down" type="button" aria-label="Move down">▼</button>
+        <button class="mobile-move" id="move-right" type="button" aria-label="Move right">▶</button>
+    </div>
+</div>
 
 </div>
 
@@ -1038,6 +1182,9 @@ GAME_HTML = r"""
 
     <button id="help-game-live">
         Help
+    </button>
+    <button id="fullscreen" title="Full screen">
+        ⛶ Full screen
     </button>
 
 </div>
@@ -1157,7 +1304,7 @@ const WORD_OPTIONS = [
 const WORD_HINTS = {
     "Wrestling": "A sport where pinning your opponent to the mat is a good thing.",
     "Sports": "An umbrella term for activities involving competition, skill and sometimes a lot of sweat.",
-    "Hold my ice cream": "What you might say before attempting something ridiculous — when your snack is frozen rather than a drink.",
+    "Hold my ice-cream": "What you might say before attempting something ridiculous — when your snack is frozen rather than a drink.",
     "Climbing": "Going up is the goal. Gravity is not your friend.",
     "Megyünk tura?!": "A funny version of a totally normal question of a typical summer activity in the mountains.",
     "Pusztatyúk": "After a 'game night' at your place, this became your nickname.",
@@ -1747,6 +1894,8 @@ function resetGame(
     );
 
     state = {
+        waitingFullscreenStart: false,
+        fullscreenStartButton: null,
 
         gameOver:
             false,
@@ -2623,6 +2772,7 @@ function startOpeningCountdown() {
    ============================================================ */
 
 function pauseGame() {
+    if (state.waitingFullscreenStart) return;
 
     if (
         state.gameOver ||
@@ -3346,6 +3496,51 @@ function overlayBox(
    ============================================================ */
 
 function drawPauseOverlay() {
+    // Fullscreen was opened during the opening countdown.
+    // Stay frozen here until START GAME is tapped/clicked.
+    if (state.waitingFullscreenStart) {
+        const [cx, cy] = overlayBox(
+            520,
+            250,
+            "#f87171"
+        );
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.fillStyle = "#bbf7d0";
+        ctx.font = "bold 30px Arial";
+        ctx.fillText("🧁 READY TO PLAY? 🧁", cx, cy - 65);
+
+        ctx.fillStyle = "white";
+        ctx.font = "bold 18px Arial";
+        ctx.fillText("Full screen is ready.", cx, cy - 22);
+        ctx.fillText("Tap START GAME when you're ready!", cx, cy + 10);
+
+        // Draw START GAME button inside the same popup.
+        const bw = 220;
+        const bh = 58;
+        const bx = cx - bw / 2;
+        const by = cy + 42;
+
+        ctx.fillStyle = "#7c3aed";
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.strokeStyle = "#c4b5fd";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, bw, bh);
+
+        ctx.fillStyle = "white";
+        ctx.font = "bold 20px Arial";
+        ctx.fillText("START GAME", cx, by + bh / 2);
+
+        // Save the canvas-coordinate hitbox for mouse/touch.
+        state.fullscreenStartButton = { x: bx, y: by, w: bw, h: bh };
+        return;
+    }
+
+    state.fullscreenStartButton = null;
+
+
 
     if (
         state.countdownActive &&
@@ -4521,6 +4716,127 @@ startGameButton.addEventListener(
     }
 );
 
+// START GAME button drawn inside the fullscreen waiting popup.
+canvas.addEventListener("pointerdown", (event) => {
+    if (!state.waitingFullscreenStart || !state.fullscreenStartButton) {
+        return;
+    }
+
+    const rect = canvas.getBoundingClientRect();
+    const x = (event.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (event.clientY - rect.top) * (canvas.height / rect.height);
+    const b = state.fullscreenStartButton;
+
+    if (
+        x >= b.x && x <= b.x + b.w &&
+        y >= b.y && y <= b.y + b.h
+    ) {
+        event.preventDefault();
+
+        state.waitingFullscreenStart = false;
+        state.fullscreenStartButton = null;
+        state.lastEvent = "Get ready...";
+
+        // NOW restart the opening countdown from 3.
+        startOpeningCountdown();
+        ROOT.focus();
+    }
+});
+
+const fullscreenButton = document.getElementById("fullscreen");
+
+function fitFullscreenGame() {
+    if (document.fullscreenElement !== ROOT) {
+        canvas.style.width = "";
+        canvas.style.height = "";
+        return;
+    }
+
+    const header = document.getElementById("ks-header");
+    const controls = document.getElementById("controls");
+    const help = document.getElementById("help");
+    const gameMain = document.getElementById("game-area");
+
+    const mainStyle = getComputedStyle(gameMain);
+    const verticalPadding = parseFloat(mainStyle.paddingTop) + parseFloat(mainStyle.paddingBottom);
+    const reserved = document.getElementById("word-progress").offsetHeight + header.offsetHeight + controls.offsetHeight + help.offsetHeight + verticalPadding + 18;
+    const availableHeight = Math.max(120, window.innerHeight - reserved);
+    const touchReserve = parseFloat(getComputedStyle(document.getElementById("game-shell")).paddingRight) || 0;
+    const availableWidth = Math.max(120, window.innerWidth - 20 - touchReserve);
+
+    const scale = Math.min(availableWidth / canvas.width, availableHeight / canvas.height);
+    canvas.style.width = `${Math.floor(canvas.width * scale)}px`;
+    canvas.style.height = `${Math.floor(canvas.height * scale)}px`;
+}
+
+window.addEventListener("resize", fitFullscreenGame);
+
+fullscreenButton.addEventListener("click", async () => {
+    try {
+        // NOTE: the short "this app is fullscreen / how to exit" banner is
+        // browser security UI. Websites cannot hide or style it. It disappears
+        // automatically; keeping requestFullscreen() gives true fullscreen.
+        if (!document.fullscreenElement) {
+            // If Full screen is pressed during the opening countdown:
+            // STOP the countdown and wait for the player to press START GAME
+            // inside the same center popup. Only then restart 3 → 2 → 1 → 0.
+            const waitForFullscreenStart =
+                state.countdownActive &&
+                !state.gameOver &&
+                !state.awaitingGuess;
+
+            await ROOT.requestFullscreen();
+            if (waitForFullscreenStart) {
+                if (openingCountdownTimer) {
+                    clearInterval(openingCountdownTimer);
+                    openingCountdownTimer = null;
+                }
+                if (openingCountdownFinish) {
+                    clearTimeout(openingCountdownFinish);
+                    openingCountdownFinish = null;
+                }
+                if (timer) {
+                    clearInterval(timer);
+                    timer = null;
+                }
+
+                state.paused = true;
+                state.countdownActive = false;
+                state.countdownValue = null;
+                state.waitingFullscreenStart = true;
+                state.playerDir = [0, 0];
+                state.nextDir = [0, 0];
+                state.lastEvent = "Ready when you are!";
+                render();
+            }
+
+            fullscreenButton.textContent = "⛶ Exit full screen";
+
+            requestAnimationFrame(() => {
+                fitFullscreenGame();
+                render();
+            });
+        } else {
+            await document.exitFullscreen();
+        }
+    } catch (err) {
+        console.error("Fullscreen could not be opened:", err);
+        alert("Full screen is not supported or permitted by this browser.");
+    }
+    ROOT.focus();
+});
+
+document.addEventListener("fullscreenchange", () => {
+    fullscreenButton.textContent = document.fullscreenElement
+        ? "⛶ Exit full screen"
+        : "⛶ Full screen";
+
+    requestAnimationFrame(() => {
+        fitFullscreenGame();
+        requestAnimationFrame(fitFullscreenGame);
+    });
+});
+
 document
     .getElementById(
         "pause"
@@ -4631,6 +4947,6 @@ resetGame(
 
 components.html(
     GAME_HTML,
-    height=825,
+    height=900,
     scrolling=True
 )
