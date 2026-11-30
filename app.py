@@ -881,7 +881,7 @@ GAME_HTML = r"""
 <div id="intro-panel">
 
     <div id="intro-title">
-        🧁 Welcome, Marcell!
+        🧁 Welcome, Hanna!
     </div>
 
     <div id="intro-text">
@@ -924,7 +924,7 @@ GAME_HTML = r"""
 
         <br>
 
-        Good luck, Marcell.
+        Good luck, Hanna.
 
         <br>
 
@@ -1144,32 +1144,30 @@ if (HAS_TOUCH_UI) {
 }
 
 const WORD_OPTIONS = [
-    "MOP",
-    "Pontiac",
-    "Ex-wife",
-    "West Coast Swing",
-    "Jungle Book",
-    "Marci around the big world",
-    "Share",
-    "404 Joke Not Found",
-    "Pi Never Ends"
+    "Wrestling",
+    "Sports",
+    "Hold my ice-cream",
+    "Climbing",
+    "Tura",
+    "Pusztatyúk",
+    "Somebody's daughter",
+    "Pontiac"
 ];
 
 const WORD_HINTS = {
-    "MOP": "Three letters. Think cleaning floors — or maybe a person.",
-    "Pontiac": "Think of a place where you met John.",
-    "Ex-wife": "Two words. A relationship status where the romance is very much in the past.",
-    "West Coast Swing": "A dance style: smooth, slotted, and definitely not from the East Coast.",
-    "Jungle Book": "A classic story with a jungle, a boy, and some extremely opinionated animals.",
-    "Marci around the big world": "Think back — in one part of it, you were amazed by how quickly they managed to asphalt a road.",
-    "Share": "Five letters. What you do when one cupcake should become everybody's problem.",
-    "404 Joke Not Found": "A web error went looking for a punchline... but apparently the page is missing.",
-    "Pi Never Ends": "A math constant whose decimal expansion has absolutely no idea when to stop."
+    "Wrestling": "A sport where pinning your opponent to the mat is a good thing.",
+    "Sports": "An umbrella term for activities involving competition, skill and sometimes a lot of sweat.",
+    "Hold my ice-cream": "What you might say before attempting something ridiculous — when your snack is frozen rather than a drink.",
+    "Climbing": "Going up is the goal. Gravity is not your friend.",
+    "Tura": "Four letters. Think of the Hungarian word for a hike, without the accent.",
+    "Pusztatyúk": "A Hungarian compound: an open plain and a feathered farm animal.",
+    "Somebody's daughter": "A family relationship: a girl or woman, but whose exactly?",
+    "Pontiac": "Think of a place where you met John."
 };
 
 
-const FOUND_WORDS_STORAGE_KEY = "talkingCupcakeFoundWords";
-const UNIQUE_MODE_STORAGE_KEY = "talkingCupcakeNewWordsOnly";
+const FOUND_WORDS_STORAGE_KEY = "talkingCupcakeHannaFoundWords";
+const UNIQUE_MODE_STORAGE_KEY = "talkingCupcakeHannaNewWordsOnly";
 
 function loadFoundWords() {
     try {
@@ -1813,7 +1811,7 @@ function resetGame(
     guessFeedback.textContent =
         "";
 
-    hintText.textContent = WORD_HINTS[WORD] || "No hint for this one. Marcell is on his own 😈";
+    hintText.textContent = WORD_HINTS[WORD] || "No hint for this one. Hanna is on her own 😈";
     hintText.style.display = "none";
     hintButton.textContent = "💡 Need a hint?";
     hintButton.title = WORD_HINTS[WORD] || "Click for a hint";
