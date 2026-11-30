@@ -1157,12 +1157,12 @@ const WORD_OPTIONS = [
 const WORD_HINTS = {
     "Wrestling": "A sport where pinning your opponent to the mat is a good thing.",
     "Sports": "An umbrella term for activities involving competition, skill and sometimes a lot of sweat.",
-    "Hold my ice-cream": "What you might say before attempting something ridiculous — when your snack is frozen rather than a drink.",
+    "Hold my ice cream": "What you might say before attempting something ridiculous — when your snack is frozen rather than a drink.",
     "Climbing": "Going up is the goal. Gravity is not your friend.",
-    "Tura": "Four letters. Think of the Hungarian word for a hike, without the accent.",
-    "Pusztatyúk": "A Hungarian compound: an open plain and a feathered farm animal.",
-    "Somebody's daughter": "A family relationship: a girl or woman, but whose exactly?",
-    "Pontiac": "Think of a place where you met John."
+    "Megyünk tura?!": "A funny version of a totally normal question of a typical summer activity in the mountains.",
+    "Pusztatyúk": "After a 'game night' at your place, this became your nickname.",
+    "Somebody's daughter": "Marcell's for sure, but Niki or Klau...whose exactly?",
+    "Pontiac": "Think of a place where you met all of us awesome people!"
 };
 
 
