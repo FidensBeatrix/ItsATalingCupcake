@@ -1148,7 +1148,7 @@ const WORD_OPTIONS = [
     "Sports",
     "Hold my ice-cream",
     "Climbing",
-    "Tura",
+    "Megyünk tura?!",
     "Pusztatyúk",
     "Somebody's daughter",
     "Pontiac"
